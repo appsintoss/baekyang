@@ -895,6 +895,14 @@ img{max-width:100%;height:auto}
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', '메뉴 열기');
   }
+  /* 메뉴를 애니메이션 없이 즉시 닫아, 이어지는 스크롤 위치가 밀리지 않게 한다 */
+  function closeMenuNow() {
+    if (!mobileMenu || !navToggle) return;
+    mobileMenu.style.transition = 'none';
+    closeMenu();
+    void mobileMenu.offsetHeight;
+    window.setTimeout(function () { mobileMenu.style.transition = ''; }, 60);
+  }
   if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', function () {
       var open = mobileMenu.classList.toggle('is-open');
@@ -902,7 +910,16 @@ img{max-width:100%;height:auto}
       navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     });
     Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function (a) {
-      a.addEventListener('click', closeMenu);
+      a.addEventListener('click', function (e) {
+        var href = a.getAttribute('href') || '';
+        var target = href.charAt(0) === '#' ? document.querySelector(href) : null;
+        if (!target) { closeMenu(); return; }
+        e.preventDefault();
+        closeMenuNow();
+        window.requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     });
   }
 
@@ -920,7 +937,7 @@ img{max-width:100%;height:auto}
   Array.prototype.forEach.call(document.querySelectorAll('[data-jubo]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      closeMenu();
+      closeMenuNow();
       if (!bulletin) return;
       bulletin.scrollIntoView({ behavior: 'smooth', block: 'start' });
       bulletin.classList.remove('is-flash');
