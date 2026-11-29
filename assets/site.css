@@ -888,6 +888,10 @@ body.jubo-open{overflow:hidden}
 }
 .to-top.is-visible{opacity:1;visibility:visible;transform:none}
 @media (max-width:640px){
+  .cta-inner{padding:2.1rem 1.15rem;border-radius:18px}
+  .cta-actions{gap:.45rem}
+  .cta-actions .btn{padding:.85rem .95rem;font-size:.875rem}
+  .give{font-size:.75rem;padding:.55rem .8rem}
   .chat-fab{width:54px;height:54px}
   .to-top{display:none}
 }
