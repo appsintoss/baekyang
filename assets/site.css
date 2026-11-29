@@ -1112,3 +1112,128 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .sp-hero-in{padding-block:1.5rem 2rem}
   .sp-figure{max-width:none}
 }
+
+/* ==========================================================================
+   2026-11-29 주보 원본 반영 — 세로 표지 · 3단 예배 시간표 · 약도 길 안내
+   ========================================================================== */
+
+/* 주보 표지: 스캔 원본(세로)을 카드 안에서 윗부분 중심으로 보여 준다 */
+.bulletin-frame img{display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.hero-bulletin .hb-glory{display:block;margin-top:.35rem;font-size:.6875rem;letter-spacing:.14em;color:#C9DDF3}
+
+/* 갤러리: 세로 표지는 위에서부터 채워 보여 준다 */
+.g-card--cover{background:#EDF3FA}
+.g-card--cover img{object-fit:cover;object-position:50% 0}
+
+/* 주보 요약 카드 */
+.bp-glory{
+  margin-top:.75rem;padding:.6rem .8rem;border-radius:10px;
+  background:linear-gradient(120deg,#1E2F5C 0%,#33507F 60%,#3A5C97 100%);
+  color:#fff;font-family:var(--serif);font-size:.875rem;letter-spacing:.01em;line-height:1.5;
+}
+.bp-glory small{
+  display:block;margin-top:.15rem;font-family:var(--sans);
+  font-size:.6875rem;color:#C9DDF3;letter-spacing:0;line-height:1.65;
+}
+.meditate .medit-brand{
+  margin-top:0;font-family:var(--sans);font-size:.75rem;font-weight:600;
+  letter-spacing:.06em;color:var(--blue);
+}
+.medit-brand b{color:var(--navy)}
+.meditate .medit-brand span{
+  display:block;font-size:.6875rem;font-weight:400;letter-spacing:0;color:var(--muted);margin-top:.1rem;
+}
+.meditate h4:not(:first-of-type){margin-top:.85rem}
+
+/* 예배 시간 3단(주일예배 · 교육국예배 · 주간예배) */
+.svc-groups{display:grid;gap:.85rem;margin-top:.95rem}
+.svc-group{
+  border:1px solid var(--line);border-radius:14px;background:#FBFDFF;
+  padding:.85rem 1rem .35rem;
+}
+.svc-group--sun{background:#F4F9FF;border-color:#D7E7F9}
+.svc-group-title{
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--serif);font-size:.9375rem;color:var(--navy);letter-spacing:.02em;
+}
+.svc-count{
+  display:inline-grid;place-items:center;min-width:1.2rem;height:1.2rem;padding:0 .35rem;
+  border-radius:999px;background:var(--sky-pale);color:var(--blue);
+  font-family:var(--sans);font-size:.6875rem;font-weight:700;
+}
+.svc-group--sun .svc-count{background:var(--navy);color:#fff}
+.svc-group .svc-list{margin-top:.3rem}
+.svc-group .svc-row{grid-template-columns:5.6rem 1fr auto;padding:.6rem 0}
+.svc-group .svc-row:last-child{border-bottom:0}
+.svc-row.is-key{background:rgba(127,180,227,.14);border-radius:9px;padding-inline:.45rem;margin-inline:-.45rem}
+.svc-row.is-key dt{color:var(--navy);font-weight:700}
+.svc-row.is-key .svc-time{color:var(--blue)}
+.svc-time--word{font-family:var(--sans);font-size:.8125rem;color:var(--muted);font-weight:500}
+@media (max-width:900px){
+  .svc-group{padding:.75rem .85rem .3rem}
+  .svc-group .svc-row dt{flex:0 0 5.4rem}
+  .svc-group .svc-row{gap:.1rem .5rem}
+}
+
+/* 주보 약도로 보는 길 */
+.route-note{
+  margin-top:.85rem;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:.9rem 1.05rem;box-shadow:var(--shadow-sm);
+}
+.route-note .rn-title{
+  font-family:var(--serif);font-size:.9375rem;color:var(--ink);
+  padding-bottom:.45rem;border-bottom:1px solid var(--line);
+}
+.route-note ul{margin-top:.45rem}
+.route-note li{
+  display:flex;gap:.6rem;padding:.35rem 0;font-size:.8125rem;color:var(--body);line-height:1.6;
+}
+.route-note li b{flex:none;min-width:5.4rem;color:var(--navy);font-weight:600}
+.route-note li span{display:block;color:var(--muted);font-size:.75rem}
+@media (max-width:640px){
+  .route-note li{flex-direction:column;gap:.05rem}
+}
+
+/* ==========================================================================
+   설교 말씀 아카이브 (sermons/index.html)
+   ========================================================================== */
+.ar-body{padding-block:2.2rem 3.6rem}
+.ar-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.ar-year{font-family:var(--serif);font-size:1.125rem;color:var(--navy);letter-spacing:.02em}
+.ar-year span{font-size:.8125rem;color:var(--muted);letter-spacing:.04em;margin-left:.4rem}
+.ar-src{font-size:.75rem;color:var(--blue);border-bottom:1px solid rgba(47,74,133,.3);padding-bottom:.1rem}
+.ar-src:hover{color:var(--navy)}
+.ar-list{display:grid;gap:.9rem}
+.ar-card{
+  display:grid;grid-template-columns:4.6rem 1fr auto;gap:1.1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.ar-card:hover{border-color:var(--blue-soft);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.ar-date{text-align:center;border-right:1px dashed var(--line);padding-right:1rem}
+.ar-date .d{display:block;font-family:var(--serif);font-size:1.75rem;line-height:1.1;color:var(--navy)}
+.ar-date .m{display:block;font-size:.6875rem;color:var(--muted);letter-spacing:.02em;margin-top:.2rem}
+.ar-kicker{font-size:.6875rem;font-weight:600;letter-spacing:.08em;color:var(--blue)}
+.ar-title{font-family:var(--serif);font-size:1.125rem;color:var(--ink);line-height:1.45;margin-top:.15rem}
+.ar-title a{color:inherit}
+.ar-title a:hover{color:var(--blue)}
+.ar-ref{font-size:.8125rem;color:var(--muted);margin-top:.2rem}
+.ar-desc{font-size:.8125rem;color:var(--body);line-height:1.75;margin-top:.45rem}
+.ar-go{
+  display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;
+  font-size:.8125rem;font-weight:600;color:var(--navy);
+  padding:.5rem .85rem;border:1px solid var(--line-strong);border-radius:999px;background:#F8FBFE;
+  transition:border-color .2s,color .2s;
+}
+.ar-go:hover{border-color:var(--blue-soft);color:var(--blue)}
+.ar-more{margin-top:1.35rem;font-size:.8125rem;color:var(--muted);line-height:1.75}
+.ar-more b{color:var(--blue)}
+@media (max-width:700px){
+  .ar-body{padding-block:1.6rem 3rem}
+  .ar-card{grid-template-columns:3.6rem 1fr;row-gap:.75rem;padding:1rem 1.05rem}
+  .ar-date{padding-right:.75rem}
+  .ar-date .d{font-size:1.4rem}
+  .ar-desc{font-size:.8125rem}
+  .ar-go{grid-column:1 / -1;justify-content:center}
+}
