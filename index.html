@@ -38,7 +38,7 @@ img{max-width:100%;height:auto}
 .to-top svg{width:18px;height:18px}
 .map-pin svg{width:13px;height:13px}
 </style>
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -512,7 +512,7 @@ img{max-width:100%;height:auto}
 
       <div class="sermon-grid">
         <article class="v-card reveal">
-          <button class="v-media" type="button" data-video="AdhnXA8JAvI" aria-label="주일 3부예배 맹세를 주께 지키라 영상 재생">
+          <button class="v-media" type="button" data-video="AdhnXA8JAvI" data-start="1725" aria-label="주일 3부예배 맹세를 주께 지키라 영상 재생">
             <img src="img/sermon-1.jpg" width="960" height="540" loading="lazy" alt="주일 3부예배 영상 화면">
             <span class="v-play" aria-hidden="true">
               <i><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M9 7.5l8 4.5-8 4.5v-9Z" fill="currentColor"/></svg></i>
@@ -981,8 +981,9 @@ img{max-width:100%;height:auto}
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-video');
       if (!id) return;
+      var st = btn.getAttribute('data-start');
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0' + (st ? '&start=' + st : '');
       f.title = btn.getAttribute('aria-label') || '설교 영상';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       f.allowFullscreen = true;

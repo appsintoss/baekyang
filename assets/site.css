@@ -893,7 +893,7 @@ body.jubo-open{overflow:hidden}
   .cta-actions .btn{padding:.85rem .95rem;font-size:.875rem}
   .give{font-size:.75rem;padding:.55rem .8rem}
   .chat-fab{width:54px;height:54px}
-  .to-top{display:none}
+  .to-top{right:1rem;bottom:calc(var(--bar-h) + 4.9rem + env(safe-area-inset-bottom))}
 }
 
 /* ---------- 스크롤 등장 ---------- */
